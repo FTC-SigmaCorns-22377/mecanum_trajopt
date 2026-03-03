@@ -934,6 +934,30 @@ body {
     color: white;
 }
 
+.view-toggle {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    color: var(--text-muted, #555);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    opacity: 0.4;
+}
+
+.view-toggle:hover {
+    opacity: 0.7;
+}
+
+.view-toggle.active {
+    opacity: 1;
+    color: var(--text-secondary);
+}
+
 .toolbar-divider {
     width: 1px;
     height: 24px;
