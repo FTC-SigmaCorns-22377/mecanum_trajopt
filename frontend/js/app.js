@@ -169,7 +169,7 @@ function init() {
     const confirmSyncBtn = document.getElementById('confirm-sync-btn');
     const syncStatusEl = document.getElementById('sync-status');
 
-    toolButtons = document.querySelectorAll('.tool-btn');
+    toolButtons = document.querySelectorAll('.tool-btn[data-tool]');
 
     // Set initial active trajectory
     state.activeTrajectoryId = state.trajectories[0].id;
