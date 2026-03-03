@@ -267,6 +267,14 @@ function init() {
     // Keyboard shortcuts
     document.addEventListener('keydown', handleKeyDown);
 
+    // Robot poses toggle
+    const toggleRobotPosesBtn = document.getElementById('toggle-robot-poses');
+    toggleRobotPosesBtn.addEventListener('click', () => {
+        state.showRobotPoses = !state.showRobotPoses;
+        toggleRobotPosesBtn.classList.toggle('active', state.showRobotPoses);
+        render();
+    });
+
     // Button events
     solveBtn.addEventListener('click', solve);
     document.getElementById('clear-waypoints').addEventListener('click', clearWaypoints);
