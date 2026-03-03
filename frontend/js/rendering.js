@@ -615,10 +615,8 @@ export function drawTrajectory(trajectory, robotParams) {
     ctx.stroke();
 
     // Draw robot poses
-    if (state.showRobotPoses) {
-        for (let i = 0; i < states.length; i++) {
-            drawRobotPose(states[i][3], states[i][4], states[i][5], 0.25, robotParams);
-        }
+    for (let i = 0; i < states.length; i++) {
+        drawRobotPose(states[i][3], states[i][4], states[i][5], 0.25, robotParams);
     }
 }
 

@@ -98,9 +98,6 @@ export const state = {
     dragStart: { x: 0, y: 0 },
     panStart: { x: 0, y: 0 },
 
-    // Render options
-    showRobotPoses: true,
-
     // Playback
     playbackTime: 0,
     isPlaying: false,
