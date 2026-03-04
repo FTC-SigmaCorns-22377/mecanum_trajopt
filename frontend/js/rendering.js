@@ -427,6 +427,8 @@ function drawWaypoints() {
     const traj = getActiveTrajectory();
     if (!traj) return;
 
+    const robotParams = getRobotParams();
+
     traj.waypoints.forEach((wp, i) => {
         if (wp.type === undefined) wp.type = 'constrained';
 
@@ -436,15 +438,31 @@ function drawWaypoints() {
         if (wp.type === 'intake') {
             drawIntakeWaypoint(wp, i, isSelected);
         } else if (wp.type === 'unconstrained') {
-            drawUnconstrainedWaypoint(wp, i, isSelected);
+            drawUnconstrainedWaypoint(wp, i, isSelected, robotParams);
         } else {
-            drawConstrainedWaypoint(wp, i, isSelected, isLockedFirst);
+            drawConstrainedWaypoint(wp, i, isSelected, isLockedFirst, robotParams);
         }
     });
 }
 
-function drawConstrainedWaypoint(wp, index, isSelected, isLocked = false) {
+function drawConstrainedWaypoint(wp, index, isSelected, isLocked = false, robotParams) {
     const pos = fieldToCanvas(wp.x, wp.y);
+    const scale = getScale();
+
+    // Robot chassis outline (dotted square rotated by heading)
+    if (robotParams) {
+        const halfL = robotParams.lx * scale;
+        const halfW = robotParams.ly * scale;
+        ctx.save();
+        ctx.translate(pos.x, pos.y);
+        ctx.rotate(-wp.heading);
+        ctx.setLineDash([4, 4]);
+        ctx.strokeStyle = isSelected ? '#60a5fa' : '#6b7280';
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(-halfL, -halfW, 2 * halfL, 2 * halfW);
+        ctx.setLineDash([]);
+        ctx.restore();
+    }
 
     // Waypoint circle
     ctx.beginPath();
@@ -497,8 +515,24 @@ function drawConstrainedWaypoint(wp, index, isSelected, isLocked = false) {
     ctx.fillText(String(index + 1), pos.x, pos.y);
 }
 
-function drawUnconstrainedWaypoint(wp, index, isSelected) {
+function drawUnconstrainedWaypoint(wp, index, isSelected, robotParams) {
     const pos = fieldToCanvas(wp.x, wp.y);
+    const scale = getScale();
+
+    // Robot chassis outline (dotted square rotated by heading)
+    if (robotParams) {
+        const halfL = robotParams.lx * scale;
+        const halfW = robotParams.ly * scale;
+        ctx.save();
+        ctx.translate(pos.x, pos.y);
+        ctx.rotate(-wp.heading);
+        ctx.setLineDash([4, 4]);
+        ctx.strokeStyle = isSelected ? '#60a5fa' : '#6b7280';
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(-halfL, -halfW, 2 * halfL, 2 * halfW);
+        ctx.setLineDash([]);
+        ctx.restore();
+    }
 
     ctx.beginPath();
     ctx.arc(pos.x, pos.y, WAYPOINT_RADIUS, 0, 2 * Math.PI);
