@@ -2,3 +2,6 @@
 
 # Project storage (user data)
 /projects/
+
+.venv/
+.DS_Store
