@@ -268,6 +268,12 @@ function init() {
     document.addEventListener('keydown', handleKeyDown);
 
     // Button events
+    document.getElementById('stop-server-btn').addEventListener('click', async () => {
+        if (!confirm('Stop the server?')) return;
+        await fetch('/shutdown', { method: 'POST' });
+        document.body.innerHTML = '<div style="display:flex;align-items:center;justify-content:center;height:100vh;font-family:sans-serif;color:#ccc;background:#1a1a1a;font-size:18px;">Server stopped.</div>';
+    });
+
     solveBtn.addEventListener('click', solve);
     document.getElementById('clear-waypoints').addEventListener('click', clearWaypoints);
     document.getElementById('clear-constraints').addEventListener('click', clearConstraints);

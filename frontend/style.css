@@ -966,6 +966,28 @@ body {
     cursor: not-allowed;
 }
 
+.btn-stop-server {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    padding: 0 var(--space-lg);
+    height: 32px;
+    background: #c0392b;
+    border: none;
+    border-radius: var(--radius-md);
+    color: white;
+    font-family: var(--font-display);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background var(--transition-fast);
+    margin-left: auto;
+}
+
+.btn-stop-server:hover {
+    background: #a93226;
+}
+
 .solve-status-inline {
     font-size: 12px;
     color: var(--text-secondary);

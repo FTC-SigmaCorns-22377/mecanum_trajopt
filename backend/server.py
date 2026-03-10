@@ -9,6 +9,8 @@ Endpoints:
 - GET/POST /adb: Android device sync
 """
 
+import os
+import signal
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException
@@ -56,6 +58,22 @@ async def log_config():
 async def health_check():
     """Health check endpoint."""
     return {"status": "healthy"}
+
+
+@app.post("/shutdown")
+async def shutdown():
+    """Gracefully shut down the server."""
+    # When uvicorn is run with --reload, it spawns a reloader parent process and
+    # a worker child process. os.getpid() returns the worker's PID, so sending
+    # SIGTERM only to the worker leaves the reloader alive. The reloader holds
+    # the port open (or respawns the worker), so the port stays in use and any
+    # process waiting on the bash/uvicorn invocation (e.g. a Gradle Exec task)
+    # never sees the process exit.
+    #
+    # Fix: kill the entire process group so both the reloader and all workers
+    # receive SIGTERM and the port is released cleanly.
+    os.killpg(os.getpgid(os.getpid()), signal.SIGTERM)
+    return {"status": "shutting down"}
 
 
 # Mount static files for frontend assets
