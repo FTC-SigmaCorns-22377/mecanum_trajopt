@@ -2,3 +2,5 @@
 
 # Project storage (user data)
 /projects/
+
+.venv/
