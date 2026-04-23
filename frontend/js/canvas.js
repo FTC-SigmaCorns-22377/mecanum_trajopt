@@ -17,7 +17,7 @@ export function initCanvas() {
 
 export function resizeCanvas(render) {
     const wrapper = document.querySelector('.canvas-wrapper');
-    const maxSize = Math.min(wrapper.clientWidth - 32, wrapper.clientHeight - 32, 800);
+    const maxSize = Math.min(wrapper.clientWidth - 32, wrapper.clientHeight - 32);
     const size = Math.max(400, maxSize);
 
     canvas.width = size;
