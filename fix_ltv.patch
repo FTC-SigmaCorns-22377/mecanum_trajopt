@@ -1,0 +1,50 @@
+--- ../../deps/mecanum_LTV_OCP/include/mecanum_ltv.h
++++ ../../deps/mecanum_LTV_OCP/include/mecanum_ltv.h
+@@ -6,6 +6,23 @@
+ #include "heading_lookup.h"
+ #include "ipm_solver.h"
++#include <unordered_map>
++
++struct LoadedTrajectory {
++    PrecomputedWindow* windows = nullptr;
++    int n_windows = 0;
++    int n_traj_windows = 0;
++    RefNode* ref_nodes = nullptr;
++    int n_ref_nodes = 0;
++
++    ~LoadedTrajectory() {
++        delete[] windows;
++        delete[] ref_nodes;
++    }
++};
+ 
+ // High-level MPC controller wrapping offline precomputation + online solve.
+ // Owns all allocated memory; no raw pointers exposed.
+@@ -37,8 +54,11 @@
+     //
+     // The trajectory is linearly resampled to uniform dt, converted to
+     // RefNodes with zero feedforward, and then precomputed.
+-    // Returns the number of MPC windows produced (0 on failure).
++    // Returns a trajectory handle (>0) on success, or 0 on failure.
+     int loadTrajectory(const double* samples, int n_samples, double dt);
++
++    // Set the active trajectory by handle. Resets tracking state.
++    bool setTrajectory(int handle);
+ 
+     // Save precomputed windows to a .bin file (v2 format).
+     // Returns 0 on success, non-zero on failure.
+@@ -99,10 +119,10 @@
+     bool config_set_;
+ 
+-    PrecomputedWindow* windows_;
+-    int n_windows_;
+-    int n_traj_windows_;  // number of original trajectory points (before padding)
+-
+-    // Padded reference trajectory (needed for HPIPM OCP path)
+-    RefNode* ref_nodes_;
+-    int n_ref_nodes_;
++    std::unordered_map<int, LoadedTrajectory*> trajectories_;
++    int next_traj_handle_ = 1;
++    LoadedTrajectory* active_traj_ = nullptr;
+ 
+     // Heading-lookup LTV data (precomputed from model params + dt)
